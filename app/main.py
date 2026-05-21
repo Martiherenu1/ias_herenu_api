@@ -45,7 +45,7 @@ def index():
 # Endpoint 1: Healthcheck (Requisito mínimo)
 @app.route('/health', methods=['GET'])
 def health_check():
-    return jsonify({"status": "ok", "message": "El servicio está funcionando y listo"}), 200
+    return jsonify({"status": "ok", "message": "API de IAS - Sistema en línea y funcionando (v1.1)"}), 200
 
 
 # Endpoint 2: Obtener usuarios desde Postgres
