@@ -1,6 +1,7 @@
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
+# pyrefly: ignore [missing-import]
 from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
@@ -11,8 +12,6 @@ def get_db_connection():
     if not db_url:
         raise ValueError("Falta configurar la variable de entorno DATABASE_URL")
     
-    # RealDictCursor permite que Postgres nos devuelva diccionarios en lugar de tuplas,
-    # lo cual es ideal para luego convertir a JSON.
     conn = psycopg2.connect(db_url, cursor_factory=RealDictCursor)
     return conn
 
