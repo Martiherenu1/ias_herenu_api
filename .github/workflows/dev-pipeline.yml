@@ -29,7 +29,7 @@ jobs:
         run: bandit -r app/
 
       - name: Ejecutar Tests Unitarios y de Integración
-        run: pytest tests/unit/ tests/integration/
+        run: PYTHONPATH=. pytest tests/unit/ tests/integration/
 
   # Entrega Continua (CD) - Solo se ejecuta si la CI fue exitosa y es un Push (Merge)
   cd:

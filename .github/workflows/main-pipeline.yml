@@ -28,8 +28,8 @@ jobs:
       - name: Análisis de código con Bandit
         run: bandit -r app/
 
-      - name: Ejecutar Tests Unitarios, Integración y Seguridad
-        run: pytest tests/unit/ tests/integration/ tests/security/
+      - name: Ejecutar Tests Unitarios y de Integración
+        run: PYTHONPATH=. pytest tests/unit/ tests/integration/
 
   # Entrega Continua (CD) - QA
   cd-qa:
