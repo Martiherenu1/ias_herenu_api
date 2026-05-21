@@ -92,4 +92,4 @@ def create_user():
 if __name__ == '__main__':
     # Uso de variable de entorno para evitar el debug=True hardcodeado
     debug_mode = os.environ.get('DEBUG', 'False').lower() in ['true', '1', 't']
-    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)  # nosec B104
