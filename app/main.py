@@ -89,6 +89,69 @@ def create_user():
         return jsonify({"error": str(e)}), 500
 
 
+# Endpoint 4: Eliminar un usuario por ID
+@app.route('/users/<int:user_id>', methods=['DELETE'])
+def delete_user(user_id):
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+        cur.execute('DELETE FROM usuarios WHERE id = %s RETURNING id;', (user_id,))
+        deleted = cur.fetchone()
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        if deleted:
+            return jsonify({"message": f"Usuario {user_id} eliminado con éxito"}), 200
+        else:
+            return jsonify({"error": "Usuario no encontrado"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# Endpoint 5: Modificar un usuario por ID
+@app.route('/users/<int:user_id>', methods=['PUT'])
+def update_user(user_id):
+    data = request.get_json()
+    if not data:
+        return jsonify({"error": "No se enviaron datos para actualizar"}), 400
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        # Construimos la query dinámicamente según los campos enviados
+        campos = []
+        valores = []
+        if 'nombre' in data:
+            campos.append('nombre = %s')
+            valores.append(data['nombre'])
+        if 'email' in data:
+            campos.append('email = %s')
+            valores.append(data['email'])
+
+        if not campos:
+            return jsonify({"error": "Debe enviar al menos 'nombre' o 'email'"}), 400
+
+        valores.append(user_id)
+        # Le avisamos a Bandit que esta concatenación es segura
+        query = f"UPDATE usuarios SET {', '.join(campos)} WHERE id = %s RETURNING id, nombre, email;"  # nosec B608
+        cur.execute(query, valores)
+        updated = cur.fetchone()
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        if updated:
+            return jsonify({"message": "Usuario actualizado con éxito", "data": updated}), 200
+        else:
+            return jsonify({"error": "Usuario no encontrado"}), 404
+    except psycopg2.IntegrityError:
+        return jsonify({"error": "El email ya está registrado por otro usuario"}), 409
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 if __name__ == '__main__':
     # Uso de variable de entorno para evitar el debug=True hardcodeado
     debug_mode = os.environ.get('DEBUG', 'False').lower() in ['true', '1', 't']
