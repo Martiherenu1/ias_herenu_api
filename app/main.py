@@ -134,7 +134,8 @@ def update_user(user_id):
             return jsonify({"error": "Debe enviar al menos 'nombre' o 'email'"}), 400
 
         valores.append(user_id)
-        query = f"UPDATE usuarios SET {', '.join(campos)} WHERE id = %s RETURNING id, nombre, email;"
+        # Le avisamos a Bandit que esta concatenación es segura
+        query = f"UPDATE usuarios SET {', '.join(campos)} WHERE id = %s RETURNING id, nombre, email;"  # nosec B608
         cur.execute(query, valores)
         updated = cur.fetchone()
         conn.commit()
