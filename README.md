@@ -36,11 +36,20 @@ Este proyecto es una API RESTful simple desarrollada con Flask que permite gesti
 
 ## ⚙️ Configuración
 
-El proyecto utiliza variables de entorno para su configuración. Debes definir las siguientes en tu shell:
+El proyecto utiliza variables de entorno para su configuración. Debes definir las siguientes en tu shell. Los valores son de ejemplo: usá los de tu propia base.
+
+En PowerShell (Windows):
+
+```powershell
+$env:DATABASE_URL="postgresql://usuario:clave@host:5432/base"
+$env:DEBUG="True"
+```
+
+En Linux o macOS:
 
 ```bash
-$env:DATABASE_URL="postgresql://ias_user:MCyzhHXHpaeSieyulmXdKugOaDYSZwlT@dpg-d7lb3r7avr4c73c5u1kg-a.oregon-postgres.render.com/ias_db_24wb"
-$env:DEBUG="True"
+export DATABASE_URL="postgresql://usuario:clave@host:5432/base"
+export DEBUG="True"
 ```
 
 ## 🏃‍♂️ Ejecución
@@ -59,18 +68,25 @@ Desde otro terminal (asegúrate de tener el entorno virtual activado):
 
 1.  **Ejecutar todos los tests**:
     ```bash
-    pytest tests/
+    PYTHONPATH=. pytest tests/
     ```
 
 2.  **Ejecutar solo los tests unitarios**:
     ```bash
-    pytest tests/test_unitario.py
+    PYTHONPATH=. pytest tests/unit/
     ```
 
 3.  **Ejecutar solo los tests de integración**:
     ```bash
-    pytest tests/test_integracion.py
+    PYTHONPATH=. pytest tests/integration/
     ```
+
+## 🔄 Integración y entrega continua
+
+Dos pipelines de GitHub Actions corren en cada pull request y en cada merge:
+
+- **develop** (`dev-pipeline.yml`): análisis de seguridad con Bandit, pruebas unitarias y de integración, y, al mergear, despliegue en el entorno DEV de Render.
+- **main** (`main-pipeline.yml`): los mismos controles para QA y, al mergear, despliegue en QA y producción.
 
 ## 🔍 Endpoints disponibles
 
